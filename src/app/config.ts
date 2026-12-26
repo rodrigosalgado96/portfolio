@@ -7,7 +7,7 @@ export const CONFIG = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/rodrigo-j-salgado/' },
     { label: 'Email', url: 'mailto:rodrigo_salgado_@hotmail.com' },
   ],
-  stack: ['TypeScript', 'Angular', 'React', 'Node.Js'],
+  stack: ['TypeScript', 'Angular', 'React', 'Node.js'],
   // Logos shown next to the job title (files in public/icons, from devicon.dev).
   techIcons: [
     { name: 'TypeScript', src: 'icons/typescript.svg' },
