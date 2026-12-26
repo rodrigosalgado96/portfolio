@@ -1,0 +1,77 @@
+<header class="bar">
+  <span class="brand">{{ cfg.name }}</span>
+  <div class="lang" role="group" [attr.aria-label]="t().switch">
+    <button type="button" [attr.aria-pressed]="lang() === 'en'" (click)="lang.set('en')">EN</button>
+    <button type="button" [attr.aria-pressed]="lang() === 'pt'" (click)="lang.set('pt')">PT-BR</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>{{ cfg.name }}</h1>
+    <div class="headline">
+      <p class="role">{{ t().role }}</p>
+      <ul class="tech">
+        @for (i of cfg.techIcons; track i.name) {
+          <li><img [ngSrc]="i.src" [alt]="i.name" [title]="i.name" width="28" height="28" priority></li>
+        }
+      </ul>
+    </div>
+    <p class="tagline">{{ t().tagline }}</p>
+    <nav class="links" [attr.aria-label]="t().contact">
+      @for (l of cfg.links; track l.label) {
+        <a [href]="l.url" [attr.target]="l.url.startsWith('mailto:') ? null : '_blank'" rel="noopener">{{ l.label }}</a>
+      }
+    </nav>
+  </section>
+
+  <section>
+    <h2>{{ t().stack }}</h2>
+    <ul class="stack">
+      @for (s of cfg.stack; track s) {
+        <li>{{ s }}</li>
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>{{ t().projects }}</h2>
+    @switch (state()) {
+      @case ('loading') {
+        <p class="note">{{ t().loading }}</p>
+      }
+      @case ('error') {
+        <p class="note">{{ t().error }}</p>
+      }
+      @default {
+        @if (repos().length === 0) {
+          <p class="note">{{ t().empty }}</p>
+        }
+        <ul class="repos">
+          @for (r of repos(); track r.name) {
+            <li>
+              <div>
+                <a class="name" [href]="r.html_url" target="_blank" rel="noopener">{{ r.name }}</a>
+                @if (description(r); as d) {
+                  <p>{{ d }}</p>
+                }
+                @if (r.homepage && r.homepage !== cfg.links[0].url) {
+                  <a class="live" [href]="r.homepage" target="_blank" rel="noopener">{{ t().live }}</a>
+                }
+              </div>
+              <div class="meta">
+                @if (r.language) {
+                  <span>{{ r.language }}</span>
+                }
+                @if (r.stargazers_count > 0) {
+                  <span>★ {{ r.stargazers_count }}</span>
+                }
+                <span>{{ t().updated }} {{ fmt(r.pushed_at) }}</span>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    }
+  </section>
+</main>

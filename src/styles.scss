@@ -1,0 +1,14 @@
+:root {
+  --bg: #0b1020; --surface: #121a30; --line: #26304d;
+  --text: #e8ecf8; --muted: #8c97b8; --accent: #ffb547;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; color: var(--text); background: var(--bg);
+  font: 400 1.0625rem/1.6 'IBM Plex Sans', system-ui, sans-serif;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
